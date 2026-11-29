@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-28T20:02:23+00:00",
+ "maj": "2026-11-29T01:16:04+00:00",
  "competition": "Départementale Masculine U18 - Poule D2C",
  "equipe": "U18M2",
  "club": "CTC St Renan-Plouarzel",
@@ -457,10 +457,10 @@
     "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
    },
    "salle": {
-    "nom": "Gymnase de Kerallan (salle B)",
-    "adresse": "Place Jules Ferry, 29280 Plouzané",
-    "lat": 48.37314,
-    "lon": -4.59085
+    "nom": "Gymnase Kerdrel",
+    "adresse": "Rue Charles de Gaulle, 29820 Guilers",
+    "lat": 48.42469,
+    "lon": -4.5584
    },
    "nous": true,
    "score": [
@@ -468,12 +468,6 @@
     54
    ],
    "cjr": "https://cjr-basketball.com/matchs/apercu/3087/20261121-ie-ctc-kornog-basket-bleuets-de-guilers-2?mode=full",
-   "convoc": {
-    "domicile": false,
-    "rdv": null,
-    "heure": "15:00",
-    "salle": "GYMNASE DE KERALLAN (B) PLACE JULES FERRY 29280 PLOUZANE"
-   },
    "coach": {
     "heure_match": "15:00",
     "rdv_lieu": "Parking de la salle omnisports de Bel Air (9 rue Racine, Saint-Renan)",
