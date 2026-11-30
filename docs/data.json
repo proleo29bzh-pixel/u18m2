@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T01:16:04+00:00",
+ "maj": "2026-11-30T22:36:01+00:00",
  "competition": "Départementale Masculine U18 - Poule D2C",
  "equipe": "U18M2",
  "club": "CTC St Renan-Plouarzel",
@@ -523,7 +523,10 @@
     "lon": -3.54778
    },
    "nous": true,
-   "score": null,
+   "score": [
+    54,
+    60
+   ],
    "reporte_de": "2026-10-03",
    "cjr": "https://cjr-basketball.com/matchs/apercu/3026/20261128-carhaix-basket?mode=full",
    "convoc": {
