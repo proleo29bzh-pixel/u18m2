@@ -240,5 +240,38 @@
     "ffbb": "https://competitions.ffbb.com/ligues/bre/comites/0029/competitions/dmu18?phase=200000002901259&poule=200000003062600",
     "cjr_convocations": "https://cjr-basketball.com/convocations",
     "cjr_equipe": "https://cjr-basketball.com/u18m2-cadets"
+  },
+  "_aide_saison": "Carte « Notre saison » (onglet Classement). parcours : les étapes du début de saison. marqueurs : points de chaque joueur par match, { id_match : { joueur : points } } (id dans data.json → rencontres ; nom comme dans joueurs). Vide = la ligne marqueurs n'apparaît pas.",
+  "saison": {
+    "parcours": [
+      {
+        "titre": "Tournoi 1",
+        "texte": "placés en D3, gagné haut la main"
+      },
+      {
+        "titre": "Tournoi 2",
+        "texte": "1 victoire sur 3, direction la D2 poule C"
+      }
+    ],
+    "marqueurs": {}
+  },
+  "_aide_coupe": "Encadré Coupe du Finistère (onglet Planning). etat : ok (passé), elimine, ou vide (à venir). date AAAA-MM-JJ, heure HH:MM (facultatif).",
+  "coupe": {
+    "nom": "Coupe du Finistère U18 Honneur",
+    "lien": "https://competitions.ffbb.com/ligues/bre/comites/0029/competitions/cfu18mh18",
+    "tours": [
+      {
+        "tour": "8es de finale",
+        "date": "2026-12-12",
+        "etat": "ok",
+        "texte": "Exemptés : qualifiés directement pour les quarts"
+      },
+      {
+        "tour": "Quarts de finale",
+        "date": "2027-02-20",
+        "etat": "",
+        "texte": "À l'Étoile Saint-Laurent (Brest), horaire à confirmer"
+      }
+    ]
   }
 }

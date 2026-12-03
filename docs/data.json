@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-30T22:36:01+00:00",
+ "maj": "2026-12-03T22:22:48+00:00",
  "competition": "Départementale Masculine U18 - Poule D2C",
  "equipe": "U18M2",
  "club": "CTC St Renan-Plouarzel",
@@ -157,6 +157,37 @@
  "surnoms": {
   "Tom (Petit)": "Petit Tom",
   "Tom (Grand)": "Grand Tom"
+ },
+ "saison": {
+  "parcours": [
+   {
+    "titre": "Tournoi 1",
+    "texte": "placés en D3, gagné haut la main"
+   },
+   {
+    "titre": "Tournoi 2",
+    "texte": "1 victoire sur 3, direction la D2 poule C"
+   }
+  ],
+  "marqueurs": {}
+ },
+ "coupe": {
+  "nom": "Coupe du Finistère U18 Honneur",
+  "lien": "https://competitions.ffbb.com/ligues/bre/comites/0029/competitions/cfu18mh18",
+  "tours": [
+   {
+    "tour": "8es de finale",
+    "date": "2026-12-12",
+    "etat": "ok",
+    "texte": "Exemptés : qualifiés directement pour les quarts"
+   },
+   {
+    "tour": "Quarts de finale",
+    "date": "2027-02-20",
+    "etat": "",
+    "texte": "À l'Étoile Saint-Laurent (Brest), horaire à confirmer"
+   }
+  ]
  },
  "covoiturage": {
   "api": "https://script.google.com/macros/s/AKfycbzMkxXviUewJF0b0bw4DIDnMbCp_T4BEOyDL5OKLdKFOQo78IX1hCDWaP4AHxi8vNlYqA/exec",

@@ -343,7 +343,7 @@ function renderPlanning() {
   const ours = DATA.rencontres.filter((r) => r.nous);
   const t = today();
   const nextId = ours.find((r) => new Date(r.date + "T00:00") >= t && !isPlayed(r))?.id;
-  let html = `<h2 class="section">Planning de la saison</h2>`;
+  let html = (typeof coupeHtml === "function" ? coupeHtml() : "") + `<h2 class="section">Planning de la saison</h2>`;
   let month = "";
   // un match reporté apparaît aussi, barré, à sa date d'origine
   const lignes = [...ours, ...ours.filter((r) => r.reporte_de).map((r) => ({ ...r, date: r.reporte_de, fantome: r }))]
@@ -417,6 +417,7 @@ function renderClassement() {
       <div class="b" style="${r.ext.nous ? "color:var(--orange);font-weight:800" : ""}">${esc(r.ext.nom)}</div></div>`;
   }
   html += `</div>`;
+  if (typeof saisonHtml === "function") html = html.replace(`<h2 class="section">Tous les matchs`, saisonHtml() + `<h2 class="section">Tous les matchs`);
   $("#view-classement").innerHTML = html;
 }
 

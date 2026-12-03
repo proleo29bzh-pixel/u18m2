@@ -284,6 +284,8 @@ def construire():
         "maillots_rotation": bool(infos.get("maillots_rotation")),
         "numeros_maillot": infos.get("numeros_maillot", {}),
         "surnoms": infos.get("surnoms", {}),
+        "saison": infos.get("saison", {}),
+        "coupe": infos.get("coupe", {}),
         "covoiturage": {k: v for k, v in infos.get("covoiturage", {}).items() if not k.startswith("_")},
         "rencontres": rencontres,
         "erreurs": erreurs,

@@ -555,3 +555,18 @@ body.noel .hero::after {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23e8c77f' stroke-width='3.5' stroke-linecap='round' fill='none'%3E%3Cg id='b'%3E%3Cpath d='M0 0V-46M0-30L-11-41M0-30L11-41M0-15L-9-24M0-15L9-24'/%3E%3C/g%3E%3Cuse href='%23b' transform='rotate(60)'/%3E%3Cuse href='%23b' transform='rotate(120)'/%3E%3Cuse href='%23b' transform='rotate(180)'/%3E%3Cuse href='%23b' transform='rotate(240)'/%3E%3Cuse href='%23b' transform='rotate(300)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 @media (prefers-reduced-motion: reduce) { .guirlande i, .nv-boule { animation: none; } }
+
+/* --- Notre saison (Classement) --- */
+.saison .sz-parcours { display: grid; gap: 6px; margin-bottom: 12px; }
+.saison .sz-p { background: var(--chip); border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+.saison .sz-p b { color: var(--orange); margin-right: 8px; }
+.saison .sz-bilan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.saison .sz-bilan > div { background: var(--chip); border-radius: 14px; padding: 10px 6px; text-align: center; }
+.saison .sz-n { display: block; font-family: Anton, sans-serif; font-size: 34px; line-height: 1.1; }
+.saison .sz-n.win { color: var(--win); } .saison .sz-n.loss { color: var(--loss); }
+.saison .sz-u { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.saison .sz-l { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--line); font-size: 14px; }
+.saison .sz-e { flex: none; width: 22px; text-align: center; }
+.saison .sz-k { color: var(--muted); font-weight: 700; flex: 1; }
+.saison .sz-l b { text-align: right; }
+.coupe .ico { font-size: 16px; }
