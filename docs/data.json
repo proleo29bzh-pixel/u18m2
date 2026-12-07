@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-07T08:12:21+00:00",
+ "maj": "2026-12-07T21:54:32+00:00",
  "competition": "Départementale Masculine U18 - Poule D2C",
  "equipe": "U18M2",
  "club": "CTC St Renan-Plouarzel",
@@ -625,7 +625,5 @@
    "score": null
   }
  ],
- "erreurs": [
-  "match https://cjr-basketball.com/matchs/apercu/3087/20261121-ie-ctc-kornog-basket-bleuets-de-guilers-2?mode=full : HTTP Error 503: Service Unavailable"
- ]
+ "erreurs": []
 }
