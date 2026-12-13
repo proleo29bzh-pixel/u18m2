@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-07T21:54:32+00:00",
+ "maj": "2026-12-13T02:54:43+00:00",
  "competition": "Départementale Masculine U18 - Poule D2C",
  "equipe": "U18M2",
  "club": "CTC St Renan-Plouarzel",
@@ -578,26 +578,17 @@
     "logo": "logos/logo-amicale-sportive-ergue-armel.png"
    },
    "salle": {
-    "nom": "Salle Omnisports de Bel Air",
-    "adresse": "9 Rue Racine, 29290 Saint-Renan",
-    "lat": 48.42886,
-    "lon": -4.63188
+    "nom": "Complexe polyvalent",
+    "adresse": "Streat Lannoc, 29810 Plouarzel",
+    "lat": 48.43235,
+    "lon": -4.73447
    },
    "nous": true,
    "score": [
     51,
     78
    ],
-   "cjr": "https://cjr-basketball.com/matchs/apercu/3088/20261205-amicale-sportive-ergue-armel-3?mode=full",
-   "convoc": {
-    "domicile": true,
-    "rdv": "17:15",
-    "heure": "18:00",
-    "salle": "COMPLEXE SPORTIF BEL-AIR, SAINT RENAN",
-    "table": "MANON & THAIS",
-    "arbitres": "Alois D. MERLIN SG2",
-    "resp_salle": "Erwan F."
-   }
+   "cjr": "https://cjr-basketball.com/matchs/apercu/3088/20261205-amicale-sportive-ergue-armel-3?mode=full"
   },
   {
    "id": "200000014843744",
