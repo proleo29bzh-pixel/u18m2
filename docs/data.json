@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20T06:20:23+00:00",
+ "maj": "2026-12-20T13:19:44+00:00",
  "competition": "Départementale Masculine U18 - Poule D2C",
  "equipe": "U18M2",
  "club": "CTC St Renan-Plouarzel",
@@ -263,7 +263,7 @@
     "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
    },
    "salle": {
-    "nom": null
+    "nom": "Lavallot"
    },
    "nous": true,
    "score": null,
@@ -616,7 +616,5 @@
    "score": null
   }
  ],
- "erreurs": [
-  "match https://cjr-basketball.com/matchs/apercu/3018/20260926-landerneau-bretagne-basket?mode=full : HTTP Error 503: Service Unavailable"
- ]
+ "erreurs": []
 }
