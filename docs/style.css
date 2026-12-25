@@ -570,3 +570,6 @@ body.noel .hero::after {
 .saison .sz-k { color: var(--muted); font-weight: 700; flex: 1; }
 .saison .sz-l b { text-align: right; }
 .coupe .ico { font-size: 16px; }
+.phase-finie { margin-top: 16px; padding: 12px 10px; }
+.phase-finie summary { cursor: pointer; font-weight: 800; padding: 4px 6px; }
+.phase-finie .card { box-shadow: none; border: 0; }

@@ -1,6 +1,10 @@
 {
- "maj": "2026-12-22T21:58:06+00:00",
- "competition": "Départementale Masculine U18 - Poule D2C",
+ "maj": "2026-12-25T19:26:39+00:00",
+ "competition": "Départementale Masculine U18 - D3 poule A",
+ "phases": {
+  "1": "Phase 1 · D2 poule C",
+  "2": "Phase 2 · D3 poule A"
+ },
  "equipe": "U18M2",
  "club": "CTC St Renan-Plouarzel",
  "coachs": [
@@ -185,7 +189,7 @@
     "tour": "Quarts de finale",
     "date": "2027-02-20",
     "etat": "",
-    "texte": "À l'Étoile Saint-Laurent (Brest), horaire à confirmer"
+    "texte": "Contre l'Étoile Saint-Laurent, à Brest. Week-end du 20 février : jour et horaire à confirmer"
    }
   ]
  },
@@ -273,6 +277,7 @@
    "id": "200000014843594",
    "journee": 1,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-10-03",
    "heure": "17:00",
    "dom": {
@@ -302,6 +307,7 @@
    "id": "200000014843624",
    "journee": 2,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-10-10",
    "heure": "17:30",
    "dom": {
@@ -331,6 +337,7 @@
    "id": "200000014843625",
    "journee": 2,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-10-10",
    "heure": null,
    "dom": {
@@ -356,6 +363,7 @@
    "id": "200000014843655",
    "journee": 3,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-11-07",
    "heure": "14:30",
    "dom": {
@@ -390,6 +398,7 @@
    "id": "200000014843654",
    "journee": 3,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-11-07",
    "heure": null,
    "dom": {
@@ -418,6 +427,7 @@
    "id": "200000014843685",
    "journee": 4,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-11-14",
    "heure": "18:30",
    "dom": {
@@ -447,6 +457,7 @@
    "id": "200000014843684",
    "journee": 4,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-11-14",
    "heure": null,
    "dom": {
@@ -475,6 +486,7 @@
    "id": "200000014843714",
    "journee": 5,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-11-21",
    "heure": "15:00",
    "dom": {
@@ -510,6 +522,7 @@
    "id": "200000014843715",
    "journee": 5,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-11-21",
    "heure": null,
    "dom": {
@@ -529,12 +542,16 @@
     "lon": -3.54778
    },
    "nous": false,
-   "score": null
+   "score": [
+    25,
+    110
+   ]
   },
   {
    "id": "200000014843595",
    "journee": 1,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-11-28",
    "heure": "18:00",
    "dom": {
@@ -565,6 +582,7 @@
    "id": "200000014843745",
    "journee": 6,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-12-05",
    "heure": "18:00",
    "dom": {
@@ -594,6 +612,7 @@
    "id": "200000014843744",
    "journee": 6,
    "type": "Championnat",
+   "phase": 1,
    "date": "2026-12-05",
    "heure": null,
    "dom": {
@@ -611,6 +630,818 @@
     "adresse": "Rue Charles de Gaulle, 29820 Guilers",
     "lat": 48.42469,
     "lon": -4.5584
+   },
+   "nous": false,
+   "score": [
+    77,
+    47
+   ]
+  },
+  {
+   "id": "200000015156245",
+   "journee": 1,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-09",
+   "heure": null,
+   "dom": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "ext": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Halle des sports Le Coz",
+    "adresse": "Avenue Yves Thépot, 29000 Quimper",
+    "lat": 47.98811,
+    "lon": -4.09131
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156246",
+   "journee": 1,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-09",
+   "heure": null,
+   "dom": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "ext": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "salle": {
+    "nom": "Espace sportif de Kerveguen",
+    "adresse": "Rue de Kervéguen, 29600 Morlaix",
+    "lat": 48.56936,
+    "lon": -3.82226
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156247",
+   "journee": 1,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-09",
+   "heure": null,
+   "dom": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "salle": {
+    "nom": "Salle Raymond Chapel",
+    "adresse": "Rue de Kerarbleiz, 29200 Brest",
+    "lat": 48.37448,
+    "lon": -4.54374
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156275",
+   "journee": 2,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-16",
+   "heure": null,
+   "dom": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "ext": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "salle": {
+    "nom": "Salle Omnisports",
+    "adresse": "Avenue de Waldkappel, 29270 Carhaix-Plouguer",
+    "lat": 48.27884,
+    "lon": -3.54778
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156276",
+   "journee": 2,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-16",
+   "heure": null,
+   "dom": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "salle": {
+    "nom": "Salle Michel Gloaguen",
+    "adresse": "Impasse de l'Odet, 29000 Quimper",
+    "lat": 47.99503,
+    "lon": -4.09198
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156277",
+   "journee": 2,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-16",
+   "heure": null,
+   "dom": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "ext": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Espace sportif de Kerveguen",
+    "adresse": "Rue de Kervéguen, 29600 Morlaix",
+    "lat": 48.56936,
+    "lon": -3.82226
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156305",
+   "journee": 3,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-23",
+   "heure": null,
+   "dom": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "ext": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "salle": {
+    "nom": "Halle des sports Le Coz",
+    "adresse": "Avenue Yves Thépot, 29000 Quimper",
+    "lat": 47.98811,
+    "lon": -4.09131
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156307",
+   "journee": 3,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-23",
+   "heure": null,
+   "dom": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "ext": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Complexe polyvalent",
+    "adresse": "Streat Lannoc, 29810 Plouarzel",
+    "lat": 48.43235,
+    "lon": -4.73447
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156306",
+   "journee": 3,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-23",
+   "heure": null,
+   "dom": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "salle": {
+    "nom": "Salle Michel Gloaguen",
+    "adresse": "Impasse de l'Odet, 29000 Quimper",
+    "lat": 47.99503,
+    "lon": -4.09198
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156337",
+   "journee": 4,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-30",
+   "heure": null,
+   "dom": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "ext": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Espace sportif de Kerveguen",
+    "adresse": "Rue de Kervéguen, 29600 Morlaix",
+    "lat": 48.56936,
+    "lon": -3.82226
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156336",
+   "journee": 4,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-30",
+   "heure": null,
+   "dom": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "ext": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "salle": {
+    "nom": "Salle Omnisports",
+    "adresse": "Avenue de Waldkappel, 29270 Carhaix-Plouguer",
+    "lat": 48.27884,
+    "lon": -3.54778
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156335",
+   "journee": 4,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-01-30",
+   "heure": null,
+   "dom": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "salle": {
+    "nom": "Salle Raymond Chapel",
+    "adresse": "Rue de Kerarbleiz, 29200 Brest",
+    "lat": 48.37448,
+    "lon": -4.54374
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156365",
+   "journee": 5,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-02-06",
+   "heure": null,
+   "dom": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "ext": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "salle": {
+    "nom": "Halle des sports Le Coz",
+    "adresse": "Avenue Yves Thépot, 29000 Quimper",
+    "lat": 47.98811,
+    "lon": -4.09131
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156366",
+   "journee": 5,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-02-06",
+   "heure": null,
+   "dom": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Salle Michel Gloaguen",
+    "adresse": "Impasse de l'Odet, 29000 Quimper",
+    "lat": 47.99503,
+    "lon": -4.09198
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156367",
+   "journee": 5,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-02-06",
+   "heure": null,
+   "dom": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "ext": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "salle": {
+    "nom": "Espace sportif de Kerveguen",
+    "adresse": "Rue de Kervéguen, 29600 Morlaix",
+    "lat": 48.56936,
+    "lon": -3.82226
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156397",
+   "journee": 6,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-02-13",
+   "heure": null,
+   "dom": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "ext": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Salle Omnisports",
+    "adresse": "Avenue de Waldkappel, 29270 Carhaix-Plouguer",
+    "lat": 48.27884,
+    "lon": -3.54778
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156396",
+   "journee": 6,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-02-13",
+   "heure": null,
+   "dom": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "ext": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "salle": {
+    "nom": "Complexe polyvalent",
+    "adresse": "Streat Lannoc, 29810 Plouarzel",
+    "lat": 48.43235,
+    "lon": -4.73447
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156395",
+   "journee": 6,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-02-13",
+   "heure": null,
+   "dom": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "salle": {
+    "nom": "Salle Michel Gloaguen",
+    "adresse": "Impasse de l'Odet, 29000 Quimper",
+    "lat": 47.99503,
+    "lon": -4.09198
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "coupe-quart-2027",
+   "journee": null,
+   "type": "Coupe",
+   "phase": 1,
+   "date": "2027-02-20",
+   "heure": null,
+   "dom": {
+    "nom": "Étoile Saint-Laurent 2",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "salle": {
+    "nom": "Salle de la Brasserie (à confirmer)",
+    "adresse": "Rue Marguerite Duras, 29200 Brest",
+    "lat": 48.41717,
+    "lon": -4.49513
+   },
+   "nous": true,
+   "score": null,
+   "coach": {
+    "note": "Quart de finale de la Coupe du Finistère. Week-end du 20 février : jour, horaire et salle à confirmer."
+   }
+  },
+  {
+   "id": "200000015156426",
+   "journee": 7,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-13",
+   "heure": null,
+   "dom": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "ext": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Complexe polyvalent",
+    "adresse": "Streat Lannoc, 29810 Plouarzel",
+    "lat": 48.43235,
+    "lon": -4.73447
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156427",
+   "journee": 7,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-13",
+   "heure": null,
+   "dom": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "salle": {
+    "nom": "Salle Raymond Chapel",
+    "adresse": "Rue de Kerarbleiz, 29200 Brest",
+    "lat": 48.37448,
+    "lon": -4.54374
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156425",
+   "journee": 7,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-13",
+   "heure": null,
+   "dom": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "ext": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "salle": {
+    "nom": "Halle des sports Le Coz",
+    "adresse": "Avenue Yves Thépot, 29000 Quimper",
+    "lat": 47.98811,
+    "lon": -4.09131
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156456",
+   "journee": 8,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-20",
+   "heure": null,
+   "dom": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "ext": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Salle Omnisports",
+    "adresse": "Avenue de Waldkappel, 29270 Carhaix-Plouguer",
+    "lat": 48.27884,
+    "lon": -3.54778
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156455",
+   "journee": 8,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-20",
+   "heure": null,
+   "dom": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "ext": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "salle": {
+    "nom": "Espace sportif de Kerveguen",
+    "adresse": "Rue de Kervéguen, 29600 Morlaix",
+    "lat": 48.56936,
+    "lon": -3.82226
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156457",
+   "journee": 8,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-20",
+   "heure": null,
+   "dom": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "salle": {
+    "nom": "Salle Raymond Chapel",
+    "adresse": "Rue de Kerarbleiz, 29200 Brest",
+    "lat": 48.37448,
+    "lon": -4.54374
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156485",
+   "journee": 9,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-27",
+   "heure": null,
+   "dom": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "ext": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Halle des sports Le Coz",
+    "adresse": "Avenue Yves Thépot, 29000 Quimper",
+    "lat": 47.98811,
+    "lon": -4.09131
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156486",
+   "journee": 9,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-27",
+   "heure": null,
+   "dom": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "ext": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "salle": {
+    "nom": "Complexe polyvalent",
+    "adresse": "Streat Lannoc, 29810 Plouarzel",
+    "lat": 48.43235,
+    "lon": -4.73447
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156487",
+   "journee": 9,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-03-27",
+   "heure": null,
+   "dom": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "salle": {
+    "nom": "Salle Michel Gloaguen",
+    "adresse": "Impasse de l'Odet, 29000 Quimper",
+    "lat": 47.99503,
+    "lon": -4.09198
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156515",
+   "journee": 10,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-04-10",
+   "heure": null,
+   "dom": {
+    "nom": "CTC St Renan-Plouarzel 2",
+    "nous": true,
+    "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
+   },
+   "ext": {
+    "nom": "AS Ergué-Armel 4",
+    "nous": false,
+    "logo": "logos/logo-amicale-sportive-ergue-armel.png"
+   },
+   "salle": {
+    "nom": "Complexe polyvalent",
+    "adresse": "Streat Lannoc, 29810 Plouarzel",
+    "lat": 48.43235,
+    "lon": -4.73447
+   },
+   "nous": true,
+   "score": null
+  },
+  {
+   "id": "200000015156516",
+   "journee": 10,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-04-10",
+   "heure": null,
+   "dom": {
+    "nom": "ASPTT Brest",
+    "nous": false,
+    "logo": null
+   },
+   "ext": {
+    "nom": "UJAP Quimper 4",
+    "nous": false,
+    "logo": null
+   },
+   "salle": {
+    "nom": "Salle Raymond Chapel",
+    "adresse": "Rue de Kerarbleiz, 29200 Brest",
+    "lat": 48.37448,
+    "lon": -4.54374
+   },
+   "nous": false,
+   "score": null
+  },
+  {
+   "id": "200000015156517",
+   "journee": 10,
+   "type": "Championnat",
+   "phase": 2,
+   "date": "2027-04-10",
+   "heure": null,
+   "dom": {
+    "nom": "Carhaix Basket 1",
+    "nous": false,
+    "logo": "logos/logo-carhaix-basket.jpg"
+   },
+   "ext": {
+    "nom": "Morlaix St Martin 2",
+    "nous": false,
+    "logo": "logos/logo-morlaix-st-martin-basket.png"
+   },
+   "salle": {
+    "nom": "Salle Omnisports",
+    "adresse": "Avenue de Waldkappel, 29270 Carhaix-Plouguer",
+    "lat": 48.27884,
+    "lon": -3.54778
    },
    "nous": false,
    "score": null

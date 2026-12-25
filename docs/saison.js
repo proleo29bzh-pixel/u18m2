@@ -9,11 +9,14 @@ function statsSaison() {
   const ms = DATA.rencontres.filter((r) => r.nous && r.type === "Championnat" && isPlayed(r))
     .map((r) => ({ r, ...outcome(r), adv: nomCourt(opponent(r).nom) }));
   const s = { n: ms.length, v: 0, d: 0, pour: 0, contre: 0, adv: {}, ecart: null, record: null, mvp: {} };
+  const derniere = Math.max(1, ...ms.map((m) => m.r.phase || 1));
   for (const m of ms) {
     s[m.code === "V" ? "v" : "d"]++;
     s.pour += m.nous; s.contre += m.eux;
-    const a = (s.adv[m.adv] ??= { v: 0, d: 0 });
-    a[m.code === "V" ? "v" : "d"]++;
+    if ((m.r.phase || 1) === derniere) {   // adversaires de la phase en cours seulement
+      const a = (s.adv[m.adv] ??= { v: 0, d: 0 });
+      a[m.code === "V" ? "v" : "d"]++;
+    }
     if (m.code === "V" && (!s.ecart || m.nous - m.eux > s.ecart.nous - s.ecart.eux)) s.ecart = m;
     if (!s.record || m.nous > s.record.nous) s.record = m;
   }

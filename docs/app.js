@@ -297,7 +297,7 @@ function matchRow(r, isNext = false) {
   const o = outcome(r);
   const home = isHome(r);
   const past = new Date(r.date + "T23:59") < new Date();
-  const typeTag = (r.type !== "Championnat" ? `<span class="tag amical">${esc(r.type)}</span>` : `<span>J${r.journee}</span>`)
+  const typeTag = (r.type !== "Championnat" ? `<span class="tag amical">${esc(r.type)}</span>` : `<span>${phaseDe(r) > 1 ? `Phase ${phaseDe(r)} · ` : ""}J${r.journee}</span>`)
     + (r.reporte_de ? `<span class="tag report">Reporté du ${esc(fmt({ date: r.reporte_de }, { day: "numeric", month: "short" }))}</span>` : "")
     + (r.coach?.joueur_du_match ? `<span class="tag mvp-tag">⭐ ${esc(r.coach.joueur_du_match)}</span>` : "");
   const right = o
@@ -356,8 +356,13 @@ function renderPlanning() {
   $("#view-planning").innerHTML = html;
 }
 
-function standings() {
-  const champ = DATA.rencontres.filter((r) => r.type === "Championnat");
+// phase de championnat affichée : la dernière connue (phase 2 dès que son calendrier est là)
+const phaseDe = (r) => r.phase || 1;
+const phaseCourante = () => Math.max(1, ...DATA.rencontres.filter((r) => r.type === "Championnat").map(phaseDe));
+const nomPhase = (n) => DATA.phases?.[n] || `Phase ${n}`;
+
+function standings(phase) {
+  const champ = DATA.rencontres.filter((r) => r.type === "Championnat" && phaseDe(r) === phase);
   const tab = {};
   const team = (t) => (tab[t.nom] ??= { nom: t.nom, nous: t.nous, j: 0, v: 0, d: 0, pp: 0, pc: 0, pts: 0 });
   for (const r of champ) {
@@ -386,11 +391,11 @@ function standings() {
     || (y.pp - y.pc) - (x.pp - x.pc) || y.pp - x.pp || x.nom.localeCompare(y.nom));
 }
 
-function renderClassement() {
-  const rows = standings();
-  const champ = DATA.rencontres.filter((r) => r.type === "Championnat");
+function pouleHtml(phase) {
+  const rows = standings(phase);
+  const champ = DATA.rencontres.filter((r) => r.type === "Championnat" && phaseDe(r) === phase);
   const missing = champ.filter((r) => !isPlayed(r) && new Date(r.date + "T23:59") < new Date()).length;
-  let html = `<h2 class="section">Classement</h2>
+  const tableau = `
   <div class="card" style="padding:6px 10px">
     <table class="standings">
       <thead><tr><th class="t">Équipe</th><th>J</th><th>V</th><th>D</th><th>+/-</th><th>Pts</th></tr></thead>
@@ -402,9 +407,8 @@ function renderClassement() {
         </tr>`).join("")}</tbody>
     </table>
   </div>
-  <p class="small muted">${esc(DATA.competition)} · Victoire 2 pts, défaite 1 pt.${missing ? ` ${missing} score(s) pas encore connu(s) : le classement peut être incomplet.` : ""}</p>
-  <h2 class="section">Tous les matchs de la poule</h2>
-  <div class="card others">`;
+  <p class="small muted">${esc(nomPhase(phase))} · Victoire 2 pts, défaite 1 pt.${missing ? ` ${missing} score(s) pas encore connu(s) : le classement peut être incomplet.` : ""}</p>`;
+  let html = `<div class="card others">`;
   let j = 0;
   for (const r of [...champ].sort((x, y) => x.journee - y.journee || x.date.localeCompare(y.date))) {
     if (r.journee !== j) {
@@ -417,7 +421,18 @@ function renderClassement() {
       <div class="b" style="${r.ext.nous ? "color:var(--orange);font-weight:800" : ""}">${esc(r.ext.nom)}</div></div>`;
   }
   html += `</div>`;
-  if (typeof saisonHtml === "function") html = html.replace(`<h2 class="section">Tous les matchs`, saisonHtml() + `<h2 class="section">Tous les matchs`);
+  return { tableau, matchs: html };
+}
+
+function renderClassement() {
+  const phase = phaseCourante(), p = pouleHtml(phase);
+  let html = `<h2 class="section">Classement · ${esc(nomPhase(phase))}</h2>${p.tableau}`;
+  if (typeof saisonHtml === "function") html += saisonHtml();
+  html += `<h2 class="section">Tous les matchs de la poule</h2>${p.matchs}`;
+  for (let n = phase - 1; n >= 1; n--) {
+    const a = pouleHtml(n);
+    html += `<details class="card phase-finie"><summary>${esc(nomPhase(n))} (terminée)</summary>${a.tableau}${a.matchs}</details>`;
+  }
   $("#view-classement").innerHTML = html;
 }
 

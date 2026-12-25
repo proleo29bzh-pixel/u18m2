@@ -1,7 +1,7 @@
 {
   "_source": "https://competitions.ffbb.com/ligues/bre/comites/0029/competitions/dmu18?phase=200000002901259&poule=200000003062600",
-  "_note": "Calendrier officiel FFBB - DMU18 Poule D2C, phase 1. Heure 00:00 = horaire pas encore fixe.",
-  "competition": "Départementale Masculine U18 - Poule D2C",
+  "_note": "Calendrier officiel FFBB - DMU18. Phase 1 : poule D2C. Phase 2 (\"phase\": 2) : poule D3A. Heure 00:00 = horaire pas encore fixe.",
+  "competition": "Départementale Masculine U18 - D3 poule A",
   "equipes": {
     "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB": {
       "court": "CTC St Renan-Plouarzel 2",
@@ -15,6 +15,21 @@
     },
     "AMICALE SPORTIVE ERGUE ARMEL": {
       "court": "AS Ergué-Armel 3"
+    },
+    "MORLAIX ST MARTIN BASKET - 2": {
+      "court": "Morlaix St Martin 2"
+    },
+    "UJAP QUIMPER - 4": {
+      "court": "UJAP Quimper 4"
+    },
+    "ASPTT BREST": {
+      "court": "ASPTT Brest"
+    },
+    "AMICALE SPORTIVE ERGUE ARMEL - 4": {
+      "court": "AS Ergué-Armel 4"
+    },
+    "ETOILE SAINT LAURENT BREST - 2": {
+      "court": "Étoile Saint-Laurent 2"
     }
   },
   "salles": {
@@ -55,6 +70,30 @@
       "lat": 48.37314,
       "lon": -4.59085,
       "cjr": "KERALLAN"
+    },
+    "morlaix": {
+      "nom": "Espace sportif de Kerveguen",
+      "adresse": "Rue de Kervéguen, 29600 Morlaix",
+      "lat": 48.56936,
+      "lon": -3.82226
+    },
+    "gloaguen": {
+      "nom": "Salle Michel Gloaguen",
+      "adresse": "Impasse de l'Odet, 29000 Quimper",
+      "lat": 47.99503,
+      "lon": -4.09198
+    },
+    "chapel": {
+      "nom": "Salle Raymond Chapel",
+      "adresse": "Rue de Kerarbleiz, 29200 Brest",
+      "lat": 48.37448,
+      "lon": -4.54374
+    },
+    "brasserie": {
+      "nom": "Salle de la Brasserie (à confirmer)",
+      "adresse": "Rue Marguerite Duras, 29200 Brest",
+      "lat": 48.41717,
+      "lon": -4.49513
     }
   },
   "rencontres": [
@@ -155,6 +194,290 @@
       "dom": "IE - CTC KORNOG BASKET - BLEUETS DE GUILERS",
       "ext": "CARHAIX BASKET",
       "salle": "guilers"
+    },
+    {
+      "id": "200000015156245",
+      "phase": 2,
+      "journee": 1,
+      "date": "2027-01-09T00:00",
+      "dom": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "ext": "UJAP QUIMPER - 4",
+      "salle": "quimper"
+    },
+    {
+      "id": "200000015156246",
+      "phase": 2,
+      "journee": 1,
+      "date": "2027-01-09T00:00",
+      "dom": "MORLAIX ST MARTIN BASKET - 2",
+      "ext": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "salle": "morlaix"
+    },
+    {
+      "id": "200000015156247",
+      "phase": 2,
+      "journee": 1,
+      "date": "2027-01-09T00:00",
+      "dom": "ASPTT BREST",
+      "ext": "CARHAIX BASKET",
+      "salle": "chapel"
+    },
+    {
+      "id": "200000015156275",
+      "phase": 2,
+      "journee": 2,
+      "date": "2027-01-16T00:00",
+      "dom": "CARHAIX BASKET",
+      "ext": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "salle": "carhaix"
+    },
+    {
+      "id": "200000015156276",
+      "phase": 2,
+      "journee": 2,
+      "date": "2027-01-16T00:00",
+      "dom": "UJAP QUIMPER - 4",
+      "ext": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "salle": "gloaguen"
+    },
+    {
+      "id": "200000015156277",
+      "phase": 2,
+      "journee": 2,
+      "date": "2027-01-16T00:00",
+      "dom": "MORLAIX ST MARTIN BASKET - 2",
+      "ext": "ASPTT BREST",
+      "salle": "morlaix"
+    },
+    {
+      "id": "200000015156305",
+      "phase": 2,
+      "journee": 3,
+      "date": "2027-01-23T00:00",
+      "dom": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "ext": "MORLAIX ST MARTIN BASKET - 2",
+      "salle": "quimper"
+    },
+    {
+      "id": "200000015156307",
+      "phase": 2,
+      "journee": 3,
+      "date": "2027-01-23T00:00",
+      "dom": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "ext": "ASPTT BREST",
+      "salle": "plouarzel"
+    },
+    {
+      "id": "200000015156306",
+      "phase": 2,
+      "journee": 3,
+      "date": "2027-01-23T00:00",
+      "dom": "UJAP QUIMPER - 4",
+      "ext": "CARHAIX BASKET",
+      "salle": "gloaguen"
+    },
+    {
+      "id": "200000015156337",
+      "phase": 2,
+      "journee": 4,
+      "date": "2027-01-30T00:00",
+      "dom": "MORLAIX ST MARTIN BASKET - 2",
+      "ext": "UJAP QUIMPER - 4",
+      "salle": "morlaix"
+    },
+    {
+      "id": "200000015156336",
+      "phase": 2,
+      "journee": 4,
+      "date": "2027-01-30T00:00",
+      "dom": "CARHAIX BASKET",
+      "ext": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "salle": "carhaix"
+    },
+    {
+      "id": "200000015156335",
+      "phase": 2,
+      "journee": 4,
+      "date": "2027-01-30T00:00",
+      "dom": "ASPTT BREST",
+      "ext": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "salle": "chapel"
+    },
+    {
+      "id": "200000015156365",
+      "phase": 2,
+      "journee": 5,
+      "date": "2027-02-06T00:00",
+      "dom": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "ext": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "salle": "quimper"
+    },
+    {
+      "id": "200000015156366",
+      "phase": 2,
+      "journee": 5,
+      "date": "2027-02-06T00:00",
+      "dom": "UJAP QUIMPER - 4",
+      "ext": "ASPTT BREST",
+      "salle": "gloaguen"
+    },
+    {
+      "id": "200000015156367",
+      "phase": 2,
+      "journee": 5,
+      "date": "2027-02-06T00:00",
+      "dom": "MORLAIX ST MARTIN BASKET - 2",
+      "ext": "CARHAIX BASKET",
+      "salle": "morlaix"
+    },
+    {
+      "id": "200000015156397",
+      "phase": 2,
+      "journee": 6,
+      "date": "2027-02-13T00:00",
+      "dom": "CARHAIX BASKET",
+      "ext": "ASPTT BREST",
+      "salle": "carhaix"
+    },
+    {
+      "id": "200000015156396",
+      "phase": 2,
+      "journee": 6,
+      "date": "2027-02-13T00:00",
+      "dom": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "ext": "MORLAIX ST MARTIN BASKET - 2",
+      "salle": "plouarzel"
+    },
+    {
+      "id": "200000015156395",
+      "phase": 2,
+      "journee": 6,
+      "date": "2027-02-13T00:00",
+      "dom": "UJAP QUIMPER - 4",
+      "ext": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "salle": "gloaguen"
+    },
+    {
+      "id": "200000015156426",
+      "phase": 2,
+      "journee": 7,
+      "date": "2027-03-13T00:00",
+      "dom": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "ext": "UJAP QUIMPER - 4",
+      "salle": "plouarzel"
+    },
+    {
+      "id": "200000015156427",
+      "phase": 2,
+      "journee": 7,
+      "date": "2027-03-13T00:00",
+      "dom": "ASPTT BREST",
+      "ext": "MORLAIX ST MARTIN BASKET - 2",
+      "salle": "chapel"
+    },
+    {
+      "id": "200000015156425",
+      "phase": 2,
+      "journee": 7,
+      "date": "2027-03-13T00:00",
+      "dom": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "ext": "CARHAIX BASKET",
+      "salle": "quimper"
+    },
+    {
+      "id": "200000015156456",
+      "phase": 2,
+      "journee": 8,
+      "date": "2027-03-20T00:00",
+      "dom": "CARHAIX BASKET",
+      "ext": "UJAP QUIMPER - 4",
+      "salle": "carhaix"
+    },
+    {
+      "id": "200000015156455",
+      "phase": 2,
+      "journee": 8,
+      "date": "2027-03-20T00:00",
+      "dom": "MORLAIX ST MARTIN BASKET - 2",
+      "ext": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "salle": "morlaix"
+    },
+    {
+      "id": "200000015156457",
+      "phase": 2,
+      "journee": 8,
+      "date": "2027-03-20T00:00",
+      "dom": "ASPTT BREST",
+      "ext": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "salle": "chapel"
+    },
+    {
+      "id": "200000015156485",
+      "phase": 2,
+      "journee": 9,
+      "date": "2027-03-27T00:00",
+      "dom": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "ext": "ASPTT BREST",
+      "salle": "quimper"
+    },
+    {
+      "id": "200000015156486",
+      "phase": 2,
+      "journee": 9,
+      "date": "2027-03-27T00:00",
+      "dom": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "ext": "CARHAIX BASKET",
+      "salle": "plouarzel"
+    },
+    {
+      "id": "200000015156487",
+      "phase": 2,
+      "journee": 9,
+      "date": "2027-03-27T00:00",
+      "dom": "UJAP QUIMPER - 4",
+      "ext": "MORLAIX ST MARTIN BASKET - 2",
+      "salle": "gloaguen"
+    },
+    {
+      "id": "200000015156515",
+      "phase": 2,
+      "journee": 10,
+      "date": "2027-04-10T00:00",
+      "dom": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "ext": "AMICALE SPORTIVE ERGUE ARMEL - 4",
+      "salle": "plouarzel"
+    },
+    {
+      "id": "200000015156516",
+      "phase": 2,
+      "journee": 10,
+      "date": "2027-04-10T00:00",
+      "dom": "ASPTT BREST",
+      "ext": "UJAP QUIMPER - 4",
+      "salle": "chapel"
+    },
+    {
+      "id": "200000015156517",
+      "phase": 2,
+      "journee": 10,
+      "date": "2027-04-10T00:00",
+      "dom": "CARHAIX BASKET",
+      "ext": "MORLAIX ST MARTIN BASKET - 2",
+      "salle": "carhaix"
+    },
+    {
+      "id": "coupe-quart-2027",
+      "type": "Coupe",
+      "journee": null,
+      "date": "2027-02-20T00:00",
+      "dom": "ETOILE SAINT LAURENT BREST - 2",
+      "ext": "IE - CTC St RENAN-PLOUARZEL BASKET - PLOUARZEL BASKET CLUB",
+      "salle": "brasserie"
     }
-  ]
+  ],
+  "_source_phase2": "https://competitions.ffbb.com/ligues/bre/comites/0029/competitions/dmu18?phase=200000002905403&poule=200000003073017",
+  "phases": {
+    "1": "Phase 1 · D2 poule C",
+    "2": "Phase 2 · D3 poule A"
+  }
 }

@@ -211,6 +211,11 @@
       "rdv_lieu": "Parking de la salle omnisports de Bel Air (9 rue Racine, Saint-Renan)",
       "rdv_heure": "14:00",
       "note": "Départ en covoiturage à 14h00 (20 min de route jusqu'à Plouzané). 3 voitures : Maman SALIOU, la maman d'Evan et Céline (maman de Raphaël)."
+    },
+    "2027-02-20": {
+      "rdv_lieu": "",
+      "rdv_heure": "",
+      "note": "Quart de finale de la Coupe du Finistère. Week-end du 20 février : jour, horaire et salle à confirmer."
     }
   },
   "scores_manuels": {
@@ -234,6 +239,14 @@
     "200000014843684": [
       63,
       65
+    ],
+    "200000014843715": [
+      25,
+      110
+    ],
+    "200000014843744": [
+      77,
+      47
     ]
   },
   "liens": {
@@ -270,7 +283,7 @@
         "tour": "Quarts de finale",
         "date": "2027-02-20",
         "etat": "",
-        "texte": "À l'Étoile Saint-Laurent (Brest), horaire à confirmer"
+        "texte": "Contre l'Étoile Saint-Laurent, à Brest. Week-end du 20 février : jour et horaire à confirmer"
       }
     ]
   }

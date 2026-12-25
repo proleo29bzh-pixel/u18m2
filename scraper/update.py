@@ -215,7 +215,7 @@ def construire():
         s = salles.get(r["salle"], {})
         h = r["date"][11:16]
         rencontre = {
-            "id": r["id"], "journee": r["journee"], "type": "Championnat",
+            "id": r["id"], "journee": r["journee"], "type": r.get("type", "Championnat"), "phase": r.get("phase", 1),
             "date": jour, "heure": None if h == "00:00" else h,
             "dom": {"nom": equipes[r["dom"]]["court"], "nous": r["dom"] == nous, "logo": logo(r["dom"])},
             "ext": {"nom": equipes[r["ext"]]["court"], "nous": r["ext"] == nous, "logo": logo(r["ext"])},
@@ -272,6 +272,7 @@ def construire():
     return {
         "maj": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "competition": saison["competition"],
+        "phases": saison.get("phases", {}),
         "equipe": infos["equipe"], "club": infos["club"], "coachs": infos.get("coachs", []),
         "rassemblement": infos.get("rassemblement_defaut", {}),
         "liens": infos.get("liens", {}),
