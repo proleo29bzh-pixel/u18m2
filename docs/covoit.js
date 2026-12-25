@@ -513,8 +513,8 @@ function pageBilan(m, a, trajets) {
   <div class="card" style="padding:6px 10px">
     <table class="standings">
       <thead><tr><th class="t">Conducteur</th><th>Faits</th><th>Prévus</th><th>Objectif</th></tr></thead>
-      <tbody>${Object.entries(trajets).sort(([x, t1], [y, t2]) => estStaff(x) - estStaff(y) || t2.faits + t2.prevus - (t1.faits + t1.prevus) || nomDe(x).localeCompare(nomDe(y)))
-        .map(([id, t]) => `<tr class="${estStaff(id) ? "" : couleurObjectif(t)}"><td class="t">${esc(nomDe(id))}${estStaff(id) ? ' <span class="muted small">(staff)</span>' : ""}</td><td>${t.faits}</td><td>${t.prevus}</td>
+      <tbody>${Object.entries(trajets).sort(([x, t1], [y, t2]) => estStaff(x) - estStaff(y) || prioritaire(y, t2) - prioritaire(x, t1) || t2.faits + t2.prevus - (t1.faits + t1.prevus) || nomDe(x).localeCompare(nomDe(y)))
+        .map(([id, t]) => `<tr class="${estStaff(id) ? "" : couleurObjectif(t)}"><td class="t">${esc(nomDe(id))}${estStaff(id) ? ' <span class="muted small">(staff)</span>' : prioritaire(id, t) ? ' <span class="tag priorite">Priorité</span>' : ""}</td><td>${t.faits}</td><td>${t.prevus}</td>
           <td>${estStaff(id) ? "—" : objectifTxt(t, id)}</td></tr>`).join("")}</tbody>
     </table>
   </div>`;
@@ -544,6 +544,9 @@ function moiValide(moi, domicile = false) {
 
 /** Trajets du début de saison encore à faire (infos.json → covoiturage.rattrapage = { prénom du joueur: nombre }). */
 const RATTRAPAGE = (g) => DATA.covoiturage?.rattrapage?.[String(g).replace("Famille:", "")] || 0;
+
+/** Trajets de rattrapage pas encore faits ni prévus (0 = plus prioritaire). */
+const prioritaire = (g, t) => Math.max(0, RATTRAPAGE(g) - t.faits - t.prevus);
 
 /** Familles qui passent en premier en phase 2 : une ligne s'efface quand ses trajets sont faits ou prévus. */
 function invitation() {
