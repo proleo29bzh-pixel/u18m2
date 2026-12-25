@@ -579,4 +579,4 @@ body.noel .hero::after {
 .invites .btn { flex: none; }
 .prenoms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .prenoms .btn { min-height: 48px; justify-content: center; }
-.tag.priorite { background: #ff7a1a; color: #2b1200; font-weight: 800; white-space: nowrap; }
+.tag.priorite { display: block; width: fit-content; margin-top: 5px; background: #ff7a1a; color: #2b1200; white-space: nowrap; }
