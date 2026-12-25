@@ -1,6 +1,6 @@
 // Hors-ligne : l'appli s'ouvre même sans réseau (dernières données connues).
-const CACHE = "u18m2-v93";
-const SHELL = ["./", "index.html", "style.css?v=93", "app.js?v=93", "covoit.js?v=93", "entrainement.js?v=93", "coach.js?v=93", "annonces.js?v=93", "maillots.js?v=93", "saison.js?v=93", "noel.js?v=93", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "u18m2-v94";
+const SHELL = ["./", "index.html", "style.css?v=94", "app.js?v=94", "covoit.js?v=94", "entrainement.js?v=94", "coach.js?v=94", "annonces.js?v=94", "maillots.js?v=94", "saison.js?v=94", "noel.js?v=94", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

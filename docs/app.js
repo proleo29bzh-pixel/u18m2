@@ -297,7 +297,7 @@ function matchRow(r, isNext = false) {
   const o = outcome(r);
   const home = isHome(r);
   const past = new Date(r.date + "T23:59") < new Date();
-  const typeTag = (r.type !== "Championnat" ? `<span class="tag amical">${esc(r.type)}</span>` : `<span>${phaseDe(r) > 1 ? `Phase ${phaseDe(r)} · ` : ""}J${r.journee}</span>`)
+  const typeTag = (r.type !== "Championnat" ? `<span class="tag amical">${esc(r.type)}</span>` : `<span>J${r.journee}</span>`)
     + (r.reporte_de ? `<span class="tag report">Reporté du ${esc(fmt({ date: r.reporte_de }, { day: "numeric", month: "short" }))}</span>` : "")
     + (r.coach?.joueur_du_match ? `<span class="tag mvp-tag">⭐ ${esc(r.coach.joueur_du_match)}</span>` : "");
   const right = o
@@ -340,10 +340,12 @@ function ligneReportee(r) {
 }
 
 function renderPlanning() {
-  const ours = DATA.rencontres.filter((r) => r.nous);
+  const tous = DATA.rencontres.filter((r) => r.nous);
+  const ours = tous.filter((r) => phaseDuMatch(r) === phaseVue());
   const t = today();
-  const nextId = ours.find((r) => new Date(r.date + "T00:00") >= t && !isPlayed(r))?.id;
-  let html = (typeof coupeHtml === "function" ? coupeHtml() : "") + `<h2 class="section">Planning de la saison</h2>`;
+  const nextId = tous.find((r) => new Date(r.date + "T00:00") >= t && !isPlayed(r))?.id;
+  let html = ongletsPhase() + (typeof coupeHtml === "function" && phaseVue() === phaseCourante() ? coupeHtml() : "")
+    + `<h2 class="section">${phaseCourante() > 1 ? "Matchs · " + esc(nomPhase(phaseVue())) : "Planning de la saison"}</h2>`;
   let month = "";
   // un match reporté apparaît aussi, barré, à sa date d'origine
   const lignes = [...ours, ...ours.filter((r) => r.reporte_de).map((r) => ({ ...r, date: r.reporte_de, fantome: r }))]
@@ -360,6 +362,34 @@ function renderPlanning() {
 const phaseDe = (r) => r.phase || 1;
 const phaseCourante = () => Math.max(1, ...DATA.rencontres.filter((r) => r.type === "Championnat").map(phaseDe));
 const nomPhase = (n) => DATA.phases?.[n] || `Phase ${n}`;
+// page choisie dans Planning et Classement : la phase en cours par défaut
+let PHASE_VUE = null;
+const phaseVue = () => PHASE_VUE ?? phaseCourante();
+// un match hors championnat (plateau, coupe) va avec la phase qui se joue à ce moment-là
+function phaseDuMatch(r) {
+  if (r.type === "Championnat") return phaseDe(r);
+  let phase = 1;
+  for (let n = 2; n <= phaseCourante(); n++) {
+    const debut = DATA.rencontres.filter((x) => x.type === "Championnat" && phaseDe(x) === n).map((x) => x.date).sort()[0];
+    if (debut && r.date >= debut) phase = n;
+  }
+  return phase;
+}
+function ongletsPhase() {
+  const der = phaseCourante();
+  if (der < 2) return "";
+  const nom = (n) => n === 1 ? "Saison régulière" : `Phase ${n}`;
+  return `<div class="phases">${Array.from({ length: der }, (_, i) => der - i).map((n) =>
+    `<button class="${n === phaseVue() ? "on" : ""}" data-phase="${n}" aria-pressed="${n === phaseVue()}">${nom(n)}</button>`).join("")}</div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-phase]");
+  if (!b) return;
+  PHASE_VUE = +b.dataset.phase;
+  renderPlanning();
+  renderClassement();
+  window.scrollTo(0, 0);
+});
 
 function standings(phase) {
   const champ = DATA.rencontres.filter((r) => r.type === "Championnat" && phaseDe(r) === phase);
@@ -425,14 +455,10 @@ function pouleHtml(phase) {
 }
 
 function renderClassement() {
-  const phase = phaseCourante(), p = pouleHtml(phase);
-  let html = `<h2 class="section">Classement · ${esc(nomPhase(phase))}</h2>${p.tableau}`;
-  if (typeof saisonHtml === "function") html += saisonHtml();
+  const phase = phaseVue(), p = pouleHtml(phase);
+  let html = `${ongletsPhase()}<h2 class="section">Classement · ${esc(nomPhase(phase))}</h2>${p.tableau}`;
+  if (typeof saisonHtml === "function") html += saisonHtml(phase);
   html += `<h2 class="section">Tous les matchs de la poule</h2>${p.matchs}`;
-  for (let n = phase - 1; n >= 1; n--) {
-    const a = pouleHtml(n);
-    html += `<details class="card phase-finie"><summary>${esc(nomPhase(n))} (terminée)</summary>${a.tableau}${a.matchs}</details>`;
-  }
   $("#view-classement").innerHTML = html;
 }
 

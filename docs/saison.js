@@ -5,22 +5,19 @@
 
 const nomCourt = (n) => n.replace(/\s*\(.*?\)/g, "").replace(/\b(Basket|AS|CTC)\b/g, "").replace(/\s+\d+$/, "").replace(/\s+/g, " ").trim();
 
-function statsSaison() {
-  const ms = DATA.rencontres.filter((r) => r.nous && r.type === "Championnat" && isPlayed(r))
+function statsSaison(phase) {
+  const ms = DATA.rencontres.filter((r) => r.nous && r.type === "Championnat" && phaseDe(r) === phase && isPlayed(r))
     .map((r) => ({ r, ...outcome(r), adv: nomCourt(opponent(r).nom) }));
   const s = { n: ms.length, v: 0, d: 0, pour: 0, contre: 0, adv: {}, ecart: null, record: null, mvp: {} };
-  const derniere = Math.max(1, ...ms.map((m) => m.r.phase || 1));
   for (const m of ms) {
     s[m.code === "V" ? "v" : "d"]++;
     s.pour += m.nous; s.contre += m.eux;
-    if ((m.r.phase || 1) === derniere) {   // adversaires de la phase en cours seulement
-      const a = (s.adv[m.adv] ??= { v: 0, d: 0 });
-      a[m.code === "V" ? "v" : "d"]++;
-    }
+    const a = (s.adv[m.adv] ??= { v: 0, d: 0 });
+    a[m.code === "V" ? "v" : "d"]++;
     if (m.code === "V" && (!s.ecart || m.nous - m.eux > s.ecart.nous - s.ecart.eux)) s.ecart = m;
     if (!s.record || m.nous > s.record.nous) s.record = m;
   }
-  for (const r of DATA.rencontres) {
+  for (const r of DATA.rencontres.filter((x) => phaseDuMatch(x) === phase)) {
     const j = r.coach?.joueur_du_match;
     if (j) s.mvp[j] = (s.mvp[j] || 0) + 1;
   }
@@ -31,6 +28,7 @@ function statsSaison() {
   for (const [id, pts] of Object.entries(marq)) {
     if (id.startsWith("_")) continue;
     const r = DATA.rencontres.find((x) => x.id === id);
+    if (r && phaseDuMatch(r) !== phase) continue;
     for (const [j, p] of Object.entries(pts)) {
       tot[j] = (tot[j] || 0) + p;
       if (!top || p > top.p) top = { j, p, adv: r ? nomCourt(opponent(r).nom) : "" };
@@ -44,14 +42,14 @@ function statsSaison() {
 const plur = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 const bilanAdv = (a) => a.v && !a.d ? `${plur(a.v, "victoire")} sur ${a.v}` : !a.v ? `${plur(a.d, "défaite")}` : `${plur(a.v, "victoire")}, ${plur(a.d, "défaite")}`;
 
-function saisonHtml() {
+function saisonHtml(phase) {
   if (!DATA) return "";
-  const s = statsSaison();
+  const s = statsSaison(phase);
   if (!s.n) return "";
-  const parcours = DATA.saison?.parcours || [];
+  const parcours = phase === 1 ? DATA.saison?.parcours || [] : [];   // tournois de début de saison
   const ligne = (emoji, k, v) => `<div class="sz-l"><span class="sz-e">${emoji}</span><span class="sz-k">${k}</span><b>${v}</b></div>`;
   return `
-  <h2 class="section">Notre saison</h2>
+  <h2 class="section">${phaseCourante() < 2 ? "Notre saison" : phase === 1 ? "Notre parcours" : "Notre phase " + phase}</h2>
   <div class="card saison">
     ${parcours.length ? `<div class="sz-parcours">${parcours.map((p) => `<div class="sz-p"><b>${esc(p.titre)}</b><span>${esc(p.texte)}</span></div>`).join("")}</div>` : ""}
     <div class="sz-bilan">
@@ -72,7 +70,7 @@ function saisonHtml() {
 // ------------------------------------------------------------ image à partager (1080 × 1350)
 
 async function imageSaison() {
-  const s = statsSaison(), parcours = DATA.saison?.parcours || [];
+  const phase = phaseVue(), s = statsSaison(phase), parcours = phase === 1 ? DATA.saison?.parcours || [] : [];
   const W = 1080, H = 1350, c = document.createElement("canvas");
   c.width = W; c.height = H;
   const x = c.getContext("2d");
@@ -87,7 +85,7 @@ async function imageSaison() {
   t("CTC ST RENAN-PLOUARZEL", 215, 115, "800 30px Manrope", "#ffb27a");
   t("U18 MASCULINS 2", 215, 175, "64px Anton");
   t("Notre saison 2026-2027", 70, 290, "800 52px Manrope");
-  t(DATA.competition.replace("Départementale Masculine U18 - ", "Départementale U18 · "), 70, 340, "600 30px Manrope", "#b8c4e0");
+  t("Départementale U18 · " + nomPhase(phase), 70, 340, "600 30px Manrope", "#b8c4e0");
   let y = 410;
   for (const p of parcours) {
     x.fillStyle = "rgba(255,255,255,.08)"; x.beginPath(); x.roundRect(70, y - 42, W - 140, 66, 16); x.fill();
