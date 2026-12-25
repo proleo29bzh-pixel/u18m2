@@ -157,10 +157,10 @@
   "_aide_annonces": "Annonces affichées dans l'appli (bouton sur l'accueil). Visibles par toute personne qui a le lien : pas d'info sensible. date = AAAA-MM-JJTHH:MM",
   "annonces": [
     {
-      "date": "2026-11-20T12:00",
+      "date": "2026-12-25T20:45",
       "auteur": "Coach Léo",
-      "titre": "🏀 Demain : 15h00 à Plouzané contre Kornog",
-      "texte": "Samedi 21 novembre, coup d'envoi à 15h00 au Gymnase de Kerallan, salle B (place Jules Ferry, Plouzané). ⚠️ Ce n'est pas à Guilers !\n\n🚗 Rendez-vous à 14h00 au parking de Bel Air. 3 voitures : Maman SALIOU, la maman d'Evan et Céline (maman de Raphaël). Merci à elles !\n\n👕 Les maillots sont chez Malo.\n\nC'est à 20 minutes : venez nombreux encourager les garçons 💪"
+      "titre": "🎄 Joyeux Noël à tous !",
+      "texte": "Joyeux Noël et bonnes fêtes aux joueurs et à leurs familles 🎁 Profitez bien et reposez-vous !\n\nPas d'entraînement pour l'instant pendant les vacances. Il y en aura peut-être un la 2e semaine : je vous préviens ici.\n\n🏀 On se retrouve pour la phase 2, avec un 1er match à Morlaix le samedi 9 janvier. Les parents, vous pouvez déjà dire dans l'onglet Covoiturage si vous pouvez conduire. Allez les gars 💪"
     }
   ],
   "etat_esprit": [
@@ -284,5 +284,16 @@
         "texte": "Contre l'Étoile Saint-Laurent, à Brest. Week-end du 20 février : jour et horaire à confirmer"
       }
     ]
-  }
+  },
+  "_aide_pause": "Périodes sans entraînement (dates incluses) : l'onglet Entraînement affiche le texte à la place des séances.",
+  "pause_entrainements": [
+    {
+      "du": "2026-12-19",
+      "au": "2027-01-03",
+      "titre": "🎄 Vacances de Noël",
+      "texte": "Pas d'entraînement pour l'instant. Il y en aura peut-être un la 2e semaine des vacances : Léo vous préviendra dans les annonces."
+    }
+  ],
+  "_aide_maillots_chez": "Où est le sac de maillots, écrit par le coach (ex. \"Léo\"). Vide = réponses des familles dans l'appli.",
+  "maillots_chez": "Léo"
 }

@@ -29,6 +29,7 @@ function prochaineFamilleMaillots() {
 }
 
 function tuileMaillots() {
+  if (DATA.maillots_chez) return tuile("maillots", "🧺", "Maillots", "Chez " + DATA.maillots_chez, false);
   if (!cvApi()) return "";
   const e = CV.charge ? etatMaillots() : null;
   const court = { lavage: "Chez ", jeudi: "Jeudi · ", bureau: "Au bureau", coach: "Chez le coach" };
@@ -55,6 +56,10 @@ function renderMaillots() {
   const el = $("#view-maillots");
   if (!el || !DATA) return;
   let html = `<h2 class="section">Maillots</h2>`;
+  if (DATA.maillots_chez) {   // écrit par le coach (infos.json → maillots_chez) : rien à remplir pour les familles
+    el.innerHTML = html + `<div class="card"><h3>Où sont les maillots ?</h3><div class="mail-etat">🧺 Chez ${esc(DATA.maillots_chez)}</div></div>`;
+    return;
+  }
   if (!cvApi()) { el.innerHTML = html + `<div class="empty">Indisponible pour l'instant.</div>`; return; }
   if (!cvCode()) {
     const e = CV.charge ? etatMaillots() : null, st = e && STATUTS[e.statut];

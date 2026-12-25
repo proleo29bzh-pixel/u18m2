@@ -279,6 +279,8 @@ def construire():
         "joueurs": infos.get("joueurs", []),
         "familles": infos.get("familles", []),
         "entrainements": infos.get("entrainements", []),
+        "pause_entrainements": infos.get("pause_entrainements", []),
+        "maillots_chez": infos.get("maillots_chez", ""),
         "seance_jeudi": infos.get("seance_jeudi", {}),
         "etat_esprit": infos.get("etat_esprit", []),
         "annonces": infos.get("annonces", []),
@@ -336,10 +338,17 @@ def ics(data):
         jour = debut_saison + timedelta(days=(e["jour_num"] - debut_saison.isoweekday()) % 7)
         d = jour.strftime("%Y%m%d")
         lieu = e.get("lieu", {})
+        sans = []   # séances supprimées pendant les pauses (vacances)
+        for pause in data.get("pause_entrainements", []):
+            j = date.fromisoformat(pause["du"])
+            while j <= date.fromisoformat(pause["au"]):
+                if j.isoweekday() == e["jour_num"]:
+                    sans.append(f"EXDATE;TZID=Europe/Paris:{j.strftime('%Y%m%d')}T{e['debut'].replace(':', '')}00")
+                j += timedelta(days=1)
         lignes += ["BEGIN:VEVENT", f"UID:entr-{e['jour'].lower()}@u18m2-ctc", f"DTSTAMP:{stamp}",
                    f"DTSTART;TZID=Europe/Paris:{d}T{e['debut'].replace(':', '')}00",
                    f"DTEND;TZID=Europe/Paris:{d}T{e['fin'].replace(':', '')}00",
-                   f"RRULE:FREQ=WEEKLY;UNTIL={fin_saison}",
+                   f"RRULE:FREQ=WEEKLY;UNTIL={fin_saison}", *sans,
                    f"SUMMARY:{esc('🏀 Entraînement U18M2' + (' (' + e['coach'] + ')' if e.get('coach') else ''))}",
                    f"LOCATION:{esc(lieu.get('adresse') or lieu.get('nom') or '')}",
                    "END:VEVENT"]

@@ -577,3 +577,5 @@ body.noel .hero::after {
 .tp-l { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px dashed var(--line); }
 .invites { margin-top: 14px; border-color: rgba(255, 122, 26, .45); }
 .invites .btn { flex: none; }
+.prenoms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.prenoms .btn { min-height: 48px; justify-content: center; }

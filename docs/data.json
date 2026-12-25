@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-25T19:42:24+00:00",
+ "maj": "2026-12-25T19:44:43+00:00",
  "competition": "Départementale Masculine U18 - D3 poule A",
  "phases": {
   "1": "Phase 1 · D2 poule C",
@@ -120,6 +120,15 @@
    }
   }
  ],
+ "pause_entrainements": [
+  {
+   "du": "2026-12-19",
+   "au": "2027-01-03",
+   "titre": "🎄 Vacances de Noël",
+   "texte": "Pas d'entraînement pour l'instant. Il y en aura peut-être un la 2e semaine des vacances : Léo vous préviendra dans les annonces."
+  }
+ ],
+ "maillots_chez": "Léo",
  "seance_jeudi": {
   "date": "",
   "theme": "",
@@ -138,10 +147,10 @@
  ],
  "annonces": [
   {
-   "date": "2026-11-20T12:00",
+   "date": "2026-12-25T20:45",
    "auteur": "Coach Léo",
-   "titre": "🏀 Demain : 15h00 à Plouzané contre Kornog",
-   "texte": "Samedi 21 novembre, coup d'envoi à 15h00 au Gymnase de Kerallan, salle B (place Jules Ferry, Plouzané). ⚠️ Ce n'est pas à Guilers !\n\n🚗 Rendez-vous à 14h00 au parking de Bel Air. 3 voitures : Maman SALIOU, la maman d'Evan et Céline (maman de Raphaël). Merci à elles !\n\n👕 Les maillots sont chez Malo.\n\nC'est à 20 minutes : venez nombreux encourager les garçons 💪"
+   "titre": "🎄 Joyeux Noël à tous !",
+   "texte": "Joyeux Noël et bonnes fêtes aux joueurs et à leurs familles 🎁 Profitez bien et reposez-vous !\n\nPas d'entraînement pour l'instant pendant les vacances. Il y en aura peut-être un la 2e semaine : je vous préviens ici.\n\n🏀 On se retrouve pour la phase 2, avec un 1er match à Morlaix le samedi 9 janvier. Les parents, vous pouvez déjà dire dans l'onglet Covoiturage si vous pouvez conduire. Allez les gars 💪"
   }
  ],
  "maillots_rotation": true,
@@ -264,7 +273,7 @@
     "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
    },
    "salle": {
-    "nom": null
+    "nom": "Lavallot"
    },
    "nous": true,
    "score": null,
@@ -1444,7 +1453,5 @@
    "score": null
   }
  ],
- "erreurs": [
-  "match https://cjr-basketball.com/matchs/apercu/3018/20260926-landerneau-bretagne-basket?mode=full : HTTP Error 503: Service Unavailable"
- ]
+ "erreurs": []
 }

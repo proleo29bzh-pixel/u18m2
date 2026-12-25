@@ -78,6 +78,7 @@ async function cvCharger() {
     try {
       const j = await (await fetch(cvApi() + "?action=apercu")).json();
       CV.apercu = j.ok && Array.isArray(j.reponses) ? j.reponses : null;
+      CV.sansCode = !!j.sansCode;   // script v3 : entraînements sans code
     } catch { CV.apercu = null; }
     CV.charge = true;
     return;
@@ -86,7 +87,7 @@ async function cvCharger() {
     const res = await fetch(cvApi() + "?code=" + encodeURIComponent(cvCode()));
     const j = await res.json();
     if (!j.ok) { CV.erreur = j.erreur === "code" ? "Code incorrect." : j.erreur; cvDeconnecter(); }
-    else { CV.reponses = j.reponses; CV.erreur = null; store.set("covoit-role", j.role || "parent"); }
+    else { CV.reponses = j.reponses; CV.sansCode = !!j.sansCode; CV.erreur = null; store.set("covoit-role", j.role || "parent"); }
   } catch {
     CV.erreur = "Impossible de joindre le serveur du covoiturage.";
   }

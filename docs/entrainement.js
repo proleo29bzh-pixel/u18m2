@@ -4,6 +4,9 @@
 
 const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 
+/** Pause (vacances) qui contient ce jour, sinon undefined : infos.json → pause_entrainements. */
+const pauseLe = (iso) => (DATA.pause_entrainements || []).find((x) => iso >= x.du && iso <= x.au);
+
 /** Prochaine occurrence d'un entraînement (aujourd'hui compris tant qu'il n'est pas fini). */
 function prochaineSeance(e) {
   const now = new Date();
@@ -12,6 +15,7 @@ function prochaineSeance(e) {
   const [hf, mf] = e.fin.split(":").map(Number);
   if (ecart === 0 && (now.getHours() * 60 + now.getMinutes()) > hf * 60 + mf) ecart = 7;
   d.setDate(d.getDate() + ecart);
+  while (pauseLe(isoJour(d))) { d.setDate(d.getDate() + 7); ecart += 7; }   // vacances : première séance après la pause
   return { date: d, ecart };
 }
 
@@ -26,6 +30,7 @@ function entrainementsTries() {
 function tuileEntrainement() {
   const e = entrainementsTries()[0];
   if (!e) return "";
+  if (pauseLe(isoJour(new Date()))) return tuile("entrainement", "🏀", "Entraînement", "Pause vacances", false);
   const q = quand(e.p);
   return tuile("entrainement", "🏀", "Entraînement", `${q.charAt(0).toUpperCase() + q.slice(1)} ${hh(e.debut)}`, e.p.ecart === 0);
 }
@@ -54,7 +59,10 @@ function joueurDuTel() {
   if (ENTR.coach) return ENTR.pour;
   if (typeof cvMoi !== "function") return "";
   const moi = cvMoi();
-  return (DATA.joueurs || []).includes(moi) ? moi : "";
+  if (cvCode() && cvRole() === "joueur" && (DATA.joueurs || []).includes(moi)) return moi;
+  // sans code : le joueur choisit juste son prénom, retenu sur son téléphone (script Google v3)
+  const prenom = CV.sansCode ? store.get("entr-prenom") || "" : "";
+  return (DATA.joueurs || []).includes(prenom) ? prenom : "";
 }
 
 function blocPresence(e) {
@@ -68,13 +76,13 @@ function blocPresence(e) {
   const joueurs = DATA.joueurs || [];
   const oui = joueurs.filter((j) => rep[j] === "oui"), non = joueurs.filter((j) => rep[j] === "non");
   const sans = joueurs.filter((j) => !rep[j]);
-  const moi = lecture ? "" : joueurDuTel();
+  const moi = lecture && !CV.sansCode ? "" : joueurDuTel();
   const btn = (val, label, cls) => `<button class="seg ${rep[moi] === val ? "on " + cls : ""}" data-entr="${esc(id)}" data-joueur="${esc(moi)}" data-val="${val}">${label}</button>`;
   const groupe = (titre, noms, cls) => `<div class="cvl"><div class="k">${titre} (${noms.length})</div>${noms.length ? noms.map((j) => `<span class="cchip ${cls}">${esc(surnom(j))}</span>`).join("") : '<span class="small muted">—</span>'}</div>`;
   return `<div class="presence">
-    ${moi ? `<div class="k">${esc(moi)} sera là ?</div><div class="segs">${btn("oui", "✅ Présent", "g")}${btn("non", "❌ Absent", "r")}</div>`
+    ${moi ? `<div class="k">${esc(surnom(moi))}, tu seras là ?</div><div class="segs">${btn("oui", "✅ Présent", "g")}${btn("non", "❌ Absent", "r")}</div>`
       : ENTR.coach ? `<div class="small muted">Choisissez un joueur en haut pour répondre à sa place.</div>`
-      : lecture ? "" : `<div class="small muted">Ce sont les joueurs qui répondent, avec leur code joueur.</div>`}
+      : lecture || CV.sansCode ? "" : `<div class="small muted">Ce sont les joueurs qui répondent, avec leur code joueur.</div>`}
     ${groupe("✅ Présents", oui, "ok")}
     ${groupe("❌ Absents", non, "abs")}
     ${groupe("⏳ Pas encore répondu", sans, "wait")}
@@ -85,16 +93,43 @@ document.addEventListener("click", async (ev) => {
   const b = ev.target.closest("[data-entr]");
   if (!b) return;
   const id = b.dataset.entr, j = b.dataset.joueur;
-  const avant = (CV.reponses.find((x) => x.match === id && x.famille === j) || {}).present || "";
-  const envoi = cvEnregistrer(id, j, { present: avant === b.dataset.val ? "" : b.dataset.val });  // re-cliquer annule
+  const source = cvCode() ? CV.reponses : CV.apercu || [];
+  const avant = (source.find((x) => x.match === id && x.famille === j) || {}).present || "";
+  const present = avant === b.dataset.val ? "" : b.dataset.val;       // re-cliquer annule
+  const envoi = cvCode() ? cvEnregistrer(id, j, { present }) : entrSansCode(id, j, present);
   renderEntrainement();          // affichage immédiat
   await envoi;
   renderEntrainement();          // état confirmé par le Google Sheet
 });
 
+/** Réponse sans code (entraînements seulement) : le script Google n'accepte que ça sans code. */
+async function entrSansCode(match, famille, present) {
+  CV.apercu = CV.apercu || [];
+  const avant = CV.apercu.map((x) => ({ ...x }));
+  const r = CV.apercu.find((x) => x.match === match && x.famille === famille);
+  if (r) r.present = present; else CV.apercu.push({ match, famille, present, conduit: "", places: null });
+  try {
+    const j = await (await fetch(cvApi(), { method: "POST", body: JSON.stringify({ match, famille, present }) })).json();
+    if (!j.ok) throw new Error(j.erreur);
+    CV.apercu = j.reponses; ENTR.erreur = "";
+  } catch {
+    CV.apercu = avant;
+    ENTR.erreur = "Ta réponse n'est pas enregistrée. Vérifie ta connexion et réessaie.";
+  }
+}
+
 /** En haut de l'onglet : code joueur puis prénom, pour pouvoir répondre « présent / absent ». */
 function blocIdentiteEntr() {
   if (typeof cvApi !== "function" || !cvApi()) return "";
+  if (CV.charge && CV.sansCode && !ENTR.coach && !(cvCode() && cvRole() === "joueur" && joueurDuTel())) {
+    const err = ENTR.erreur ? `<div class="note" style="margin-bottom:10px">⚠️ ${esc(ENTR.erreur)}</div>` : "";
+    if (joueurDuTel()) return `${err}<p class="small muted" style="margin:0 4px 6px">Tu es <b>${esc(surnom(joueurDuTel()))}</b> · <a href="#" id="entr-autre">Pas toi ? Changer</a></p>`;
+    return `${err}<div class="card">
+      <h3>Tu viens à l'entraînement ?</h3>
+      <p class="small muted" style="margin-top:0">Touche ton prénom, c'est tout. Pas besoin de code.</p>
+      <div class="prenoms">${(DATA.joueurs || []).map((j) => `<button class="btn" data-prenom="${esc(j)}">${esc(surnom(j))}</button>`).join("")}</div>
+    </div>`;
+  }
   if (!cvCode()) {
     return `<div class="card">
       <h3>Tu viens à l'entraînement ?</h3>
@@ -153,6 +188,9 @@ document.addEventListener("click", async (ev) => {
   await connexionCode(v);
 });
 document.addEventListener("click", (ev) => {
+  const pr = ev.target.closest("[data-prenom]");
+  if (pr) { store.set("entr-prenom", pr.dataset.prenom); return renderEntrainement(); }
+  if (ev.target.id === "entr-autre") { ev.preventDefault(); store.set("entr-prenom", ""); return renderEntrainement(); }
   if (ev.target.id === "entr-changer") { ev.preventDefault(); store.set("covoit-moi", ""); renderAll(); }
   if (ev.target.id === "entr-sortir") {
     ev.preventDefault();
@@ -177,10 +215,13 @@ function renderEntrainement() {
   const dateSeance = s.date ? new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" }).format(new Date(s.date + "T12:00")) : "";
   const liste = (items) => `<ul class="puces">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
+  const pause = pauseLe(isoJour(new Date()));
+  const reprise = entrainementsTries()[0];
   el.innerHTML = `
   <h2 class="section">Entraînements</h2>
-  ${blocIdentiteEntr()}
-  ${entrainementsTries().map((e) => {
+  ${pause ? `<div class="card"><h3>${esc(pause.titre || "Pas d'entraînement")}</h3><p style="margin:0">${esc(pause.texte || "")}</p>
+    ${reprise ? `<p class="small muted" style="margin:10px 0 0">Reprise prévue : ${esc(new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" }).format(reprise.p.date))}, ${hh(reprise.debut)}.</p>` : ""}</div>` : blocIdentiteEntr()}
+  ${pause ? "" : entrainementsTries().map((e) => {
     const url = mapsUrl(e.lieu);
     return `<div class="card entr">
       <div class="entr-head"><div class="entr-jour">${esc(e.jour)}</div><div class="entr-quand">${esc(quand(e.p))}</div></div>
