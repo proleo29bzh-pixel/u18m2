@@ -241,6 +241,20 @@ function blocEtirements() {
   </details>`;
 }
 
+/** Trajets des phases terminées : l'onglet Covoiturage repart à zéro, l'historique reste ici. */
+function blocTrajetsPasses() {
+  if (typeof historiqueTrajets !== "function") return "";
+  let html = "";
+  for (let n = phaseCourante() - 1; n >= 1; n--) {
+    const h = historiqueTrajets(n);
+    html += `<details class="card trajets-passes"><summary>📁 Trajets · ${n === 1 ? "début de saison" : "phase " + n}</summary>
+      <p class="small muted" style="margin:10px 0">${h.matchs} déplacements (tournois compris). Classées dans l'ordre où les familles ont fini leurs trajets. Ils ne comptent plus dans l'onglet Covoiturage.</p>
+      ${CV.charge ? h.lignes.map((l) => `<div class="tp-l"><div><b>${esc(l.nom)}</b><div class="small muted">${l.ou.length ? esc(l.ou.join(" · ")) : "aucun trajet"}</div></div><b>${l.n}</b></div>`).join("") : `<p class="small muted">Chargement…</p>`}
+    </details>`;
+  }
+  return html;
+}
+
 /** Notes privées du staff (chiffrées avec les séances : invisibles pour les parents et les joueurs). */
 function notesStaff() {
   if (!COACH.notes?.length) return "";
@@ -383,6 +397,7 @@ function renderCoach() {
     <h3 class="seances-titre">Séances du jeudi</h3>
     ${liste.length ? liste.map(blocSeance).join("") : `<div class="empty">Aucune séance pour l'instant.</div>`}
     ${blocEtirements()}
+    ${blocTrajetsPasses()}
     ${notesStaff()}
     <p class="foot"><a href="#" id="coach-lock">🔒 Verrouiller</a></p>`;
   for (const id in ANIMS) animPoser(id);   // la page est redessinée : on remet chaque animation où elle en était

@@ -276,11 +276,13 @@ function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) 
     - voitures sûres : staff présent qui conduit, parents qui viennent au match avec leur voiture ;
     - s'il manque des places, les parents qui peuvent conduire (sans venir d'eux-mêmes) sont
       désignés à tour de rôle : la famille qui a le moins conduit d'abord. */
-function cvRepartition() {
+function cvRepartition(phase = phaseCourante()) {   // les trajets ne comptent que pour cette phase (remise à zéro à chaque phase)
   // le tableau des trajets : les familles + le staff qui a une voiture et n'est pas déjà compté avec sa famille
   const groupes = [...cvFamilles().map((f) => f.id), ...cvStaff().filter((s) => s.voiture && !s.famille).map((s) => s.id)];
   const trajets = Object.fromEntries(groupes.map((g) => [g, { faits: 0, prevus: 0, dernier: -1 }]));
   const T = (id) => trajets[groupe(id)];
+  // les familles qui ont des trajets du début de saison à finir passent en premier
+  const charge = (id) => T(id).faits + T(id).prevus - (phase === phaseCourante() ? RATTRAPAGE(groupe(id)) : 0);
   const res = {};
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
 
@@ -307,7 +309,7 @@ function cvRepartition() {
     const dispo = cvParents()
       .filter((p) => R(p).conduit === "oui" && R(p).present !== "oui" && R(p).present !== "non")
       .sort((a, b) => estSouple(groupe(a)) - estSouple(groupe(b))
-        || T(a).faits + T(a).prevus - (T(b).faits + T(b).prevus)
+        || charge(a) - charge(b)
         || T(a).dernier - T(b).dernier || hash(m.id + a) - hash(m.id + b));
     const designes = [];
     for (const id of dispo) {
@@ -322,7 +324,7 @@ function cvRepartition() {
     const manuels = (DATA.covoiturage?.trajets_faits || {})[m.id];
     const conducteurs = Array.isArray(manuels) ? manuels : [...surs, ...designes];
     const vues = new Set();
-    for (const id of conducteurs) {
+    if (phaseDuMatch(m) === phase) for (const id of conducteurs) {
       if (!T(id) || vues.has(groupe(id))) continue;     // 1 trajet par famille et par match
       vues.add(groupe(id));
       T(id)[passe ? "faits" : "prevus"]++;
@@ -337,6 +339,21 @@ function cvRepartition() {
     };
   });
   return { parMatch: res, trajets };
+}
+
+/** Espace coach : qui a conduit pendant une phase terminée, et pour quels déplacements. */
+function historiqueTrajets(phase) {
+  const sauve = CV.reponses;
+  CV.reponses = sourceRep();
+  const { parMatch, trajets } = cvRepartition(phase);
+  CV.reponses = sauve;
+  const matchs = cvMatchs().filter((m) => phaseDuMatch(m) === phase);
+  const lignes = Object.entries(trajets).map(([id, t]) => ({
+    nom: nomDe(id), n: t.faits,
+    ou: matchs.filter((m) => parMatch[m.id].conducteurs.some((x) => groupe(x) === id)).map((m) => `${fmt(m, { day: "numeric", month: "short" }).replace(".", "")} ${opponent(m).nom}`),
+    fin: matchs.filter((m) => parMatch[m.id].conducteurs.some((x) => groupe(x) === id)).map((m) => m.date).at(-1) || "",
+  })).sort((a, b) => b.n - a.n || a.fin.localeCompare(b.fin) || a.nom.localeCompare(b.nom));   // à égalité : la première à avoir fini ses trajets
+  return { matchs: matchs.length, lignes };
 }
 
 // ------------------------------------------------------------ rendu : petits morceaux
@@ -389,7 +406,7 @@ function pageFamille(m, a, f, trajets) {
   return `
   <div class="recap">${recap}</div>
   ${f.souple ? `<div class="note" style="margin-bottom:10px">🟨 Pas de souci pour répondre tard, même la veille : on sait que ${esc(surnom(f.enfant))} peut être convoqué pour arbitrer au dernier moment. Si vous pouvez conduire, vous complétez les voitures sans changer ce qui est déjà prévu pour les autres familles. Merci 🙏</div>` : ""}
-  <p class="small muted">${f.nom ? esc(surnom(f.enfant)) + " · " : ""}${pl(t.faits + t.prevus, "trajet")} cette saison sur un objectif de ${OBJ()}${t.faits >= OBJ() ? " ✅ Merci !" : "."} Si vous pouvez conduire sans venir voir le match, l'appli vous désigne seulement si besoin, à tour de rôle entre les familles.</p>
+  <p class="small muted">${f.nom ? esc(surnom(f.enfant)) + " · " : ""}${pl(t.faits + t.prevus, "trajet")} sur un objectif de ${OBJ()} ${esc(DATA.covoiturage?.objectif_periode || "de la saison")}${t.faits >= OBJ() ? " ✅ Merci !" : "."} Si vous pouvez conduire sans venir voir le match, l'appli vous désigne seulement si besoin, à tour de rôle entre les familles.</p>
   ${f.roles.map((role) => {
     const id = parentId(f, role);
     const r = a.rep[id] || {};
@@ -484,7 +501,7 @@ function pageBilan(m, a, trajets) {
   <div class="card">
     <h3>Staff</h3>
     ${cvStaff().map((s) => `<div class="row"><div class="ico">${icon.whistle}</div><div><div class="v">${esc(s.nom)}</div><div class="small muted">${etatStaff(R(s.id), s)}</div></div></div>`).join("")}
-    ${cvStaff().filter((s) => s.presentDefaut && R(s.id).present === "non").map((s) => `<div class="note" style="margin-top:8px;background:rgba(220,38,38,.1);color:var(--loss);border-color:rgba(220,38,38,.3)">⚠️ ${esc(s.nom)} absent ce match : ${esc(cvStaff().filter((x) => x.id !== s.id).map((x) => x.nom).join(" ou "))} prend le relais.</div>`).join("")}
+    ${cvStaff().filter((s) => s.presentDefaut && R(s.id).present === "non").map((s) => `<div class="note" style="margin-top:8px;background:rgba(220,38,38,.1);color:var(--loss);border-color:rgba(220,38,38,.3)">⚠️ ${esc(s.nom)} absent ce match : ${cvStaff().length > 1 ? esc(cvStaff().filter((x) => x.id !== s.id).map((x) => x.nom).join(" ou ")) + " prend le relais." : "il faut un adulte pour encadrer l'équipe."}</div>`).join("")}
     ${a.placeCoach ? `<p class="small muted" style="margin:6px 0 0">Une place est gardée pour un coach tant que personne du staff n'a répondu.</p>` : ""}
   </div>
 
@@ -522,6 +539,31 @@ function moiValide(moi, domicile = false) {
   if (moi.startsWith("Famille:")) return (demo || cvRole() === "parent") && !!familleDe(moi.slice(8));
   if (estStaff(moi)) return (demo || cvRole() === "parent") && cvStaff().some((s) => s.id === moi);
   return (demo || cvRole() === "joueur") && cvJoueurs().includes(moi);
+}
+
+/** Trajets du début de saison encore à faire (infos.json → covoiturage.rattrapage = { prénom du joueur: nombre }). */
+const RATTRAPAGE = (g) => DATA.covoiturage?.rattrapage?.[String(g).replace("Famille:", "")] || 0;
+
+/** Familles qui passent en premier en phase 2 : une ligne s'efface quand ses trajets sont faits ou prévus. */
+function invitation() {
+  const auj = new Date(); auj.setHours(0, 0, 0, 0);
+  if (!cvMatchs().some((x) => new Date(x.date + "T00:00") >= auj)) return "";
+  const sauve = CV.reponses;
+  CV.reponses = sourceRep();
+  const { trajets } = cvRepartition();
+  CV.reponses = sauve;
+  const avant = Object.fromEntries(historiqueTrajets(1).lignes.map((l) => [l.nom, l.n]));
+  const lignes = cvFamilles().filter((f) => RATTRAPAGE(f.id))
+    .map((f) => ({ f, reste: RATTRAPAGE(f.id) - trajets[f.id].faits - trajets[f.id].prevus, fait: avant[f.libelle] || 0 }))
+    .filter((l) => l.reste > 0).sort((x, y) => y.reste - x.reste);
+  if (!lignes.length) return "";
+  const bouton = !cvCode() || cvRole() !== "joueur";
+  return `<div class="card invites">
+    <h3>🚗 À qui le tour ?</h3>
+    <p class="small" style="margin:0 0 4px">Pour finir les trajets du début de saison, ${lignes.length > 1 ? "ces familles sont invitées" : "cette famille est invitée"} à conduire sur les premiers déplacements. Ensuite, il n'y a pas d'ordre : toutes les familles peuvent se proposer.</p>
+    ${lignes.map(({ f, reste, fait }) => `<div class="tp-l"><div><b>${esc(f.libelle)}</b><div class="small muted">${fait ? pl(fait, "trajet") + " en début de saison" : "pas encore de trajet"} · encore ${reste} à faire</div></div>
+      ${bouton ? `<button class="btn primary" data-invite="${esc(f.id)}">On conduit</button>` : ""}</div>`).join("")}
+  </div>`;
 }
 
 /** Aperçu du prochain déplacement, visible sans code et sans rien pouvoir modifier. */
@@ -585,6 +627,7 @@ function renderCovoit() {
       ${CV.erreur ? `<div class="note">⚠️ ${esc(CV.erreur)}</div>` : ""}
     </div>`;
   }
+  if (CV.charge) html += invitation();
   if (besoinCode) { el.innerHTML = html + apercuPublic(); return; }
   if (!CV.charge) { el.innerHTML = html + `<div class="empty">Chargement…</div>`; return; }
 
@@ -683,6 +726,21 @@ document.addEventListener("click", async (e) => {
     const r = CV.reponses.find((x) => x.match === p.dataset.cvplaces && x.famille === p.dataset.qui) || {};
     const n = Math.max(1, Math.min(8, (r.places || PLACES()) + Number(p.dataset.d)));
     return cvEnregistrer(p.dataset.cvplaces, p.dataset.qui, { places: n });
+  }
+  const inv = e.target.closest("[data-invite]");
+  if (inv) {
+    if (cvApi() && !cvCode()) {            // sans code : on l'envoie sur le champ code, sa famille sera déjà choisie
+      store.set("covoit-moi", inv.dataset.invite); store.set("covoit-page", "moi");
+      const champ = $("#cv-code");
+      champ.scrollIntoView({ block: "center" }); champ.focus();
+      return;
+    }
+    const auj = new Date(); auj.setHours(0, 0, 0, 0);
+    CV.match = cvMatchs().find((x) => new Date(x.date + "T00:00") >= auj).id;
+    store.set("covoit-moi", inv.dataset.invite); store.set("covoit-page", "moi");
+    cvMemoriserCode();
+    renderCovoit();
+    return $("#view-covoit .recap")?.scrollIntoView({ block: "center" });
   }
   const mc = e.target.closest("[data-cvmatch]");
   if (mc) { CV.match = mc.dataset.cvmatch; return renderCovoit(); }

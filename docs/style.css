@@ -573,3 +573,7 @@ body.noel .hero::after {
 .phases { display: flex; gap: 6px; margin: 4px 0 14px; padding: 5px; border: 1px solid var(--line); border-radius: 14px; }
 .phases button { flex: 1; min-height: 42px; border: 0; border-radius: 10px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 .phases button.on { background: #e30613; color: #fff; }
+.trajets-passes summary { cursor: pointer; font-weight: 800; }
+.tp-l { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px dashed var(--line); }
+.invites { margin-top: 14px; border-color: rgba(255, 122, 26, .45); }
+.invites .btn { flex: none; }

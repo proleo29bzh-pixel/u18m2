@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-25T19:26:39+00:00",
+ "maj": "2026-12-25T19:39:41+00:00",
  "competition": "Départementale Masculine U18 - D3 poule A",
  "phases": {
   "1": "Phase 1 · D2 poule C",
@@ -14,18 +14,6 @@
    "tel": "",
    "present_defaut": true,
    "famille": "Gabin"
-  },
-  {
-   "nom": "Angélique",
-   "role": "Coach adjointe",
-   "tel": "",
-   "famille": "Bastien"
-  },
-  {
-   "nom": "Eline",
-   "role": "Coach adjointe",
-   "tel": "",
-   "famille": "Evan"
   }
  ],
  "rassemblement": {
@@ -198,8 +186,17 @@
   "places_defaut": 4,
   "places_coach_defaut": 1,
   "objectif_trajets": 2,
-  "objectif_periode": "de la saison",
+  "objectif_periode": "pour la phase 2",
+  "rattrapage": {
+   "Bastien": 2,
+   "Nils": 1
+  },
   "trajets_faits": {
+   "200000014843655": [
+    "Famille:Tom (Petit)",
+    "Famille:Raphaël",
+    "Coach Léo"
+   ],
    "cjr-2966": [
     "Famille:Thomas",
     "Famille:Tom (Grand)",

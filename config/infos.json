@@ -9,18 +9,6 @@
       "tel": "",
       "present_defaut": true,
       "famille": "Gabin"
-    },
-    {
-      "nom": "Angélique",
-      "role": "Coach adjointe",
-      "tel": "",
-      "famille": "Bastien"
-    },
-    {
-      "nom": "Eline",
-      "role": "Coach adjointe",
-      "tel": "",
-      "famille": "Evan"
     }
   ],
   "joueurs": [
@@ -93,9 +81,19 @@
     "places_defaut": 4,
     "places_coach_defaut": 1,
     "objectif_trajets": 2,
-    "objectif_periode": "de la saison",
+    "objectif_periode": "pour la phase 2",
+    "_aide_rattrapage": "Trajets du début de saison encore à faire, par prénom de joueur : ces familles passent en premier en phase 2 (carte en haut de l'onglet Covoiturage).",
+    "rattrapage": {
+      "Bastien": 2,
+      "Nils": 1
+    },
     "_aide_trajets_faits": "Déplacements déjà faits (avant l'appli ou corrigés à la main), par id de match : \"Famille:<prénom du joueur>\" ou \"Coach <prénom>\".",
     "trajets_faits": {
+      "200000014843655": [
+        "Famille:Tom (Petit)",
+        "Famille:Raphaël",
+        "Coach Léo"
+      ],
       "cjr-2966": [
         "Famille:Thomas",
         "Famille:Tom (Grand)",
