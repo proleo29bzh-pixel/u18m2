@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26T09:59:25+00:00",
+ "maj": "2026-12-26T16:25:26+00:00",
  "competition": "Départementale Masculine U18 - D3 poule A",
  "phases": {
   "1": "Phase 1 · D2 poule C",
@@ -250,7 +250,7 @@
     "logo": "logos/logo-ctc-st-renan-plouarzel-basket_2-carre.png"
    },
    "salle": {
-    "nom": null
+    "nom": "SALLE POLYVALENTE ST MARTIN DES CHAMPS"
    },
    "nous": true,
    "score": null,
@@ -1453,7 +1453,5 @@
    "score": null
   }
  ],
- "erreurs": [
-  "match https://cjr-basketball.com/matchs/apercu/2966/20260919-morlaix-st-martin-basket?mode=full : HTTP Error 503: Service Unavailable"
- ]
+ "erreurs": []
 }
